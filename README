@@ -1,0 +1,175 @@
+🌌 Stellar Crowdfunding dApp
+
+A decentralized crowdfunding platform built on Stellar Soroban smart contracts and connected to a modern React + TypeScript frontend.
+This project is part of the Stellar Indonesia Workshop, demonstrating real-world contract integration, wallet connection, and testnet transaction flow.
+
+🚀 Tech Stack
+🧠 Smart Contract
+
+Language: Rust
+
+Framework: Soroban SDK
+
+Network: Stellar Testnet
+
+Core Functions:
+
+initialize – setup campaign (owner, goal, deadline, token)
+
+donate – allow users to send XLM to campaign
+
+get_total_raised – display total amount donated
+
+refund – refund donors if campaign fails
+
+is_goal_reached / is_ended – campaign status tracking
+
+💻 Frontend
+
+Framework: React Router + TypeScript
+
+UI System: shadcn/ui
+
+Wallet: Freighter Wallet
+ Integration
+
+Styling: Tailwind CSS
+
+Hooks:
+
+useWallet – connect wallet
+
+useNativeBalance – check XLM balance
+
+useSubmitTransaction – submit contract transactions
+
+🧩 Folder Structure
+my-token-project/
+├── contracts/
+│   └── crowdfunding/
+│       └── src/lib.rs       # Soroban smart contract (Rust)
+├── crowdfund/
+│   ├── app/
+│   │   ├── routes/home.tsx  # Frontend logic + contract calls
+│   │   └── components/      # UI components (Header, Wallet, etc.)
+│   └── packages/
+│       └── <CONTRACT_ID>/   # Generated contract bindings (TypeScript)
+└── README.md
+
+⚙️ Setup & Installation
+1️⃣ Prerequisites
+
+Rust & Cargo
+
+Stellar CLI (Soroban)
+
+Node.js
+ (v18+)
+
+Freighter Wallet
+ (Browser Extension)
+
+2️⃣ Clone & Build Contract
+git clone <your_repo_url>
+cd my-token-project/contracts/crowdfunding
+stellar contract build
+
+3️⃣ Deploy Contract to Testnet
+cd ../../
+stellar contract deploy \
+  --wasm target/wasm32v1-none/release/crowdfunding.wasm \
+  --source-account <YOUR_WALLET_PUBLIC_KEY> \
+  --network testnet
+
+
+📋 Copy the Contract ID from the output — you’ll use it in the next steps.
+
+4️⃣ Initialize the Contract
+stellar contract invoke \
+  --id <CONTRACT_ID> \
+  --source-account <YOUR_WALLET_PUBLIC_KEY> \
+  --network testnet \
+  -- \
+  initialize \
+  <YOUR_WALLET_PUBLIC_KEY> \
+  1000000000 \
+  <DEADLINE_TIMESTAMP> \
+  CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+
+
+💡 Notes:
+
+1000000000 = 100 XLM (in stroops)
+
+<DEADLINE_TIMESTAMP> can be generated at epochconverter.com
+
+The XLM token address for testnet is fixed:
+CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+
+5️⃣ Connect Frontend
+cd crowdfund
+npm install
+
+
+Generate TypeScript bindings:
+
+stellar contract bindings typescript \
+  --network testnet \
+  --contract-id <CONTRACT_ID> \
+  --output-dir packages/<CONTRACT_ID>
+cd packages/<CONTRACT_ID>
+npm i && npm run build
+cd ../..
+
+
+Start the frontend:
+
+npm run dev
+
+
+Open → http://localhost:5173
+
+💸 How It Works
+
+Connect your Freighter wallet (Testnet).
+
+Set donation amount (in XLM).
+
+Click Submit → sign transaction via Freighter.
+
+Smart contract updates total_raised.
+
+When deadline passes:
+
+If goal reached → funds can be withdrawn by owner.
+
+If goal not reached → donors can refund.
+
+🧠 Key Learnings
+
+Building and deploying Soroban smart contracts
+
+Handling token transfers via token::Client
+
+Connecting React frontend to Soroban backend
+
+Managing testnet wallets and XLM transactions
+
+Debugging WASM and contract logs
+
+🧾 References
+
+Stellar Soroban Docs
+
+Stellar Workshop Guide
+
+Freighter API
+
+shadcn/ui Documentation
+
+🪙 Testnet Token Info
+Asset	Network	Address
+XLM	Testnet	CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+📄 License
+
+MIT License © 2025 — Yusuf Basqara & Built with ❤️ for the Stellar Indonesia Workshop.
